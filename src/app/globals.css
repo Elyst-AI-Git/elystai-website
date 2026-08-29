@@ -297,7 +297,7 @@
   }
 
   .text-gradient-scroll--enhanced {
-    color: color-mix(in srgb, var(--fg-3) 18%, var(--bg));
+    color: var(--fg-3);
   }
 
   .text-gradient-scroll__base {

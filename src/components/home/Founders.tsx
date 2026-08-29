@@ -80,7 +80,7 @@ function FounderStrip({ founder }: { founder: Founder }) {
   const identityOnRight = founder.identitySide === "right";
   const identity = (
     <div
-      className={`relative order-1 min-h-[clamp(280px,28vw,420px)] overflow-hidden ${identityOnRight ? "md:order-2" : ""}`}
+      className={`relative order-1 min-h-[clamp(240px,24vw,360px)] overflow-hidden ${identityOnRight ? "md:order-2" : ""}`}
       style={{ background: founder.fill }}
     >
       <Image
@@ -121,8 +121,8 @@ function FounderStrip({ founder }: { founder: Founder }) {
   );
 
   const description = (
-    <div className={`order-2 flex min-h-[clamp(280px,28vw,420px)] items-center bg-bg px-8 py-8 md:px-[8vw] md:py-10 ${identityOnRight ? "md:order-1" : ""}`}>
-      <p className="max-w-xl text-fg-2" style={{ fontSize: "var(--text-body)", lineHeight: 1.5 }}>
+    <div className={`order-2 flex min-h-[clamp(240px,24vw,360px)] items-center bg-bg px-8 py-8 md:px-[8vw] md:py-10 ${identityOnRight ? "md:order-1" : ""}`}>
+      <p className="max-w-xl text-fg-2" style={{ fontSize: "var(--text-small)", lineHeight: 1.55 }}>
         {founder.description}
       </p>
     </div>

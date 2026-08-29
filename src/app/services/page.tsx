@@ -6,6 +6,7 @@ import FaqSection from "@/components/marketing/FaqSection";
 import { SectionMark } from "@/components/ui/section-mark";
 import { ServicesFitStrip } from "@/components/marketing/ServicesFitStrip";
 import ServicesProcess from "@/components/marketing/ServicesProcess";
+import ServicesFocus from "@/components/marketing/ServicesFocus";
 import JsonLd from "@/components/seo/JsonLd";
 
 const SERVICES_DESCRIPTION =
@@ -58,10 +59,6 @@ const serviceFaqs = [
     a: "An agreed period, defined in the proposal.",
   },
   {
-    q: "How is it priced?",
-    a: "Per project, paid in phases. Never one upfront sum.",
-  },
-  {
     q: "How are scope changes handled?",
     a: "Written down and agreed before anything changes. Nothing moves on a verbal note.",
   },
@@ -108,6 +105,8 @@ export default function ServicesPage() {
       />
 
       <ServicesHero />
+
+      <ServicesFocus />
 
       <ServicesProcess />
 

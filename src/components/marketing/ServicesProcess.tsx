@@ -225,7 +225,11 @@ export default function ServicesProcess() {
           tabIndex={0}
           className="mt-5 hidden overflow-hidden rounded-md border border-border bg-surface-card outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-green sm:mt-6 md:block"
         >
-          <ProcessPanel step={activeStep} surface="light" />
+          {processSteps.map((step) => (
+            <div key={step.id} hidden={step.id !== activeId} aria-hidden={step.id !== activeId}>
+              <ProcessPanel step={step} surface="light" />
+            </div>
+          ))}
         </div>
 
         <div className="mt-10 space-y-10 md:hidden">
