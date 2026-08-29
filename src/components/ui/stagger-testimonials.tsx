@@ -1,205 +1,179 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { cn } from "@/lib/utils";
-
-const SQRT_5000 = Math.sqrt(5000);
 
 const testimonials = [
   {
-    tempId: 0,
     testimonial: "AI Yathra broke my brain in 48 Hours. If you're curious about AI but don't know where to start, I highly recommend keeping an eye out for their next event.",
     name: "Rahima SV",
     program: "AI Yathra 2.0",
   },
   {
-    tempId: 1,
     testimonial: "What genuinely stood out to me was the mindset of the Elyst AI team, making sure people actually understand how to use them in both their personal and professional lives.",
     name: "Shaheen Raheem",
     program: "Elyst AI Circle",
   },
   {
-    tempId: 2,
     testimonial: "He loved creating his own superhero image and even built a simple website using Lovable. Overall, it's a great program that encourages kids to actually build things with AI.",
     name: "Reshmi",
     program: "AI for Juniors Parent",
   },
   {
-    tempId: 3,
     testimonial: "That was a really engaging and insightful session, Nihal. I picked up quite a few valuable takeaways. Looking forward to attending more sessions and courses from your team.",
     name: "Basila Fathima",
     program: "Elyst AI Circle",
   },
   {
-    tempId: 4,
     testimonial: "Shirin and Nihal didn't just teach Gen AI, automations & AI tools. You guided us how to think, how to approach learning, it didn't feel like a webinar at all.",
     name: "Rohit P",
     program: "AI Yathra",
   },
   {
-    tempId: 5,
     testimonial: "I think my son got an idea about the language of future. Prompt Creation, web design using AI are so interesting for students, they can use this type of tools in many situations.",
     name: "Anusha",
     program: "AI for Juniors Parent",
   },
   {
-    tempId: 6,
     testimonial: "It was such a great session, where we could clarify all the doubts and learn new things and unlearn old ones.",
     name: "Shiju Roy",
     program: "Elyst AI Circle",
   },
   {
-    tempId: 7,
     testimonial: "The hands on approach of showing each things practically, showing how each tool actually works, made the sessions very effective. Looking forward to what's next.",
     name: "Muhammed Sinan B",
     program: "AI Yathra",
   },
   {
-    tempId: 8,
     testimonial: "Thank you Elyst AI for your guidance to understand the basics of AI. Prompt Creation, web design using AI are so interesting for basic students. They can use this type of tools in many situations.",
     name: "Parent",
     program: "AI for Juniors",
   },
   {
-    tempId: 9,
     testimonial: "The session made Claude feel much easier to explore and actually use in day-to-day work. And Nihal Anas, you did an amazing job taking us through each part patiently.",
     name: "Adeela Thasneem",
     program: "Elyst AI Circle",
   },
   {
-    tempId: 10,
     testimonial: "Big shoutout to Nihal Anas and Fathima Shirin from Elyst AI. Your passion to deliver value was obvious throughout the journey. Expecting more sessions like this!",
     name: "Muhammed Rasil N",
     program: "AI Yathra",
   },
-];
+] as const;
 
 type Testimonial = (typeof testimonials)[number];
 
-function TestimonialCard({
-  position,
-  testimonial,
-  handleMove,
-  cardSize,
-}: {
-  position: number;
-  testimonial: Testimonial;
-  handleMove: (steps: number) => void;
-  cardSize: number;
-}) {
-  const isCenter = position === 0;
+function wrapIndex(index: number) {
+  return (index + testimonials.length) % testimonials.length;
+}
 
+function TestimonialPreview({
+  testimonial,
+  index,
+  onSelect,
+}: {
+  testimonial: Testimonial;
+  index: number;
+  onSelect: () => void;
+}) {
   return (
-    <div
-      onClick={() => handleMove(position)}
-      className={cn(
-        "absolute left-1/2 top-1/2 cursor-pointer border-[3px] p-8 transition-all duration-500 ease-in-out",
-        isCenter
-          ? "z-10 border-primary bg-primary text-primary-foreground"
-          : "z-0 border-border bg-card text-card-foreground hover:border-primary/50",
-      )}
-      style={{
-        width: cardSize,
-        height: cardSize,
-        clipPath: "polygon(50px 0%, calc(100% - 50px) 0%, 100% 50px, 100% 100%, calc(100% - 50px) 100%, 50px 100%, 0 100%, 0 0)",
-        transform: `translate(-50%, -50%) translateX(${(cardSize / 1.5) * position}px) translateY(${isCenter ? -65 : position % 2 ? 15 : -15}px) rotate(${isCenter ? 0 : position % 2 ? 2.5 : -2.5}deg)`,
-        boxShadow: isCenter ? "0px 8px 0px 4px var(--border)" : "0px 0px 0px 0px transparent",
-      }}
+    <button
+      type="button"
+      onClick={onSelect}
+      className="group flex min-h-32 flex-1 flex-col justify-between rounded-card border border-border bg-bg p-5 text-left transition-[border-color,transform] duration-200 ease-out hover:-translate-y-0.5 hover:border-emerald focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald focus-visible:ring-offset-2 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+      aria-label={`Show testimonial from ${testimonial.name}`}
     >
-      <span
-        className="absolute block origin-top-right rotate-45 bg-border"
-        style={{ right: -2, top: 48, width: SQRT_5000, height: 2 }}
-      />
-      <h3
-        className={cn("font-medium", isCenter ? "text-primary-foreground" : "text-foreground")}
-        style={{ fontSize: "clamp(1.05rem, 1.5vw, 1.25rem)", lineHeight: 1.55 }}
-      >
+      <span className="flex items-center justify-between gap-4 font-display text-[length:var(--text-micro)] font-bold uppercase tracking-[var(--tracking-label)] text-fg-3">
+        <span>{testimonial.program}</span>
+        <span>0{index + 1}</span>
+      </span>
+      <p className="mt-5 line-clamp-2 text-fg-2" style={{ fontSize: "var(--text-small)", lineHeight: 1.4 }}>
         &ldquo;{testimonial.testimonial}&rdquo;
-      </h3>
-      <div className="absolute bottom-8 left-8 right-8">
-        <p
-          className={cn("font-bold not-italic", isCenter ? "text-primary-foreground" : "text-foreground")}
-          style={{ fontSize: "clamp(0.95rem, 1.2vw, 1.05rem)", lineHeight: 1.3 }}
-        >
-          {testimonial.name}
-        </p>
-        <p
-          className={cn("mt-0.5 font-normal not-italic", isCenter ? "text-primary-foreground/70" : "text-muted-foreground")}
-          style={{ fontSize: "clamp(0.82rem, 1vw, 0.92rem)", lineHeight: 1.3 }}
-        >
-          {testimonial.program}
-        </p>
-      </div>
-    </div>
+      </p>
+      <span className="mt-4 font-display text-[length:var(--text-small)] font-bold text-fg">
+        {testimonial.name}
+      </span>
+    </button>
   );
 }
 
 export function StaggerTestimonials() {
-  const [cardSize, setCardSize] = useState(385);
-  const [testimonialsList, setTestimonialsList] = useState<Testimonial[]>([...testimonials]);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const active = testimonials[activeIndex];
+  const previewIndexes = [wrapIndex(activeIndex + 1), wrapIndex(activeIndex + 2)];
 
-  const handleMove = (steps: number) => {
-    const nextList = [...testimonialsList];
-    if (steps > 0) {
-      for (let index = steps; index > 0; index -= 1) {
-        const item = nextList.shift();
-        if (!item) return;
-        nextList.push({ ...item, tempId: Math.random() });
-      }
-    } else {
-      for (let index = steps; index < 0; index += 1) {
-        const item = nextList.pop();
-        if (!item) return;
-        nextList.unshift({ ...item, tempId: Math.random() });
-      }
-    }
-    setTestimonialsList(nextList);
+  const move = (step: number) => {
+    setActiveIndex((current) => wrapIndex(current + step));
   };
 
-  useEffect(() => {
-    const updateSize = () => {
-      setCardSize(window.matchMedia("(min-width: 640px)").matches ? 385 : 300);
-    };
-    updateSize();
-    window.addEventListener("resize", updateSize);
-    return () => window.removeEventListener("resize", updateSize);
-  }, []);
-
   return (
-    <div className="relative h-[620px] w-full overflow-hidden bg-muted/30">
-      {testimonialsList.map((testimonial, index) => {
-        const position = testimonialsList.length % 2
-          ? index - (testimonialsList.length + 1) / 2
-          : index - testimonialsList.length / 2;
-        return (
-          <TestimonialCard
-            key={testimonial.tempId}
-            testimonial={testimonial}
-            handleMove={handleMove}
-            position={position}
-            cardSize={cardSize}
-          />
-        );
-      })}
-      <div className="absolute bottom-4 left-1/2 flex -translate-x-1/2 gap-2">
-        <button
-          type="button"
-          onClick={() => handleMove(-1)}
-          className="flex h-14 w-14 items-center justify-center border-2 border-border bg-background text-2xl transition-colors hover:bg-primary hover:text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-          aria-label="Previous testimonial"
-        >
-          <ChevronLeft />
-        </button>
-        <button
-          type="button"
-          onClick={() => handleMove(1)}
-          className="flex h-14 w-14 items-center justify-center border-2 border-border bg-background text-2xl transition-colors hover:bg-primary hover:text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-          aria-label="Next testimonial"
-        >
-          <ChevronRight />
-        </button>
+    <section aria-label="Training testimonials" className="mx-auto max-w-7xl px-[var(--section-px)]">
+      <div className="grid gap-4 lg:grid-cols-[minmax(0,1.2fr)_minmax(18rem,0.8fr)]">
+        <article className="flex min-h-[24rem] flex-col justify-between overflow-hidden rounded-card bg-surface-dark p-7 text-fg-on-dark sm:p-10">
+          <div>
+            <div className="flex items-start justify-between gap-6">
+              <span className="font-display text-[length:var(--text-micro)] font-bold uppercase tracking-[var(--tracking-label)] text-fg-muted-dark">
+                {String(activeIndex + 1).padStart(2, "0")} / {String(testimonials.length).padStart(2, "0")}
+              </span>
+              <span aria-hidden className="font-display text-6xl leading-[0.7] text-green">
+                &ldquo;
+              </span>
+            </div>
+            <blockquote
+              key={activeIndex}
+              aria-live="polite"
+              className="mt-10 max-w-3xl font-display font-semibold tracking-[var(--tracking-display)] text-fg-on-dark"
+              style={{ fontSize: "clamp(1.35rem, 2.4vw, 2.15rem)", lineHeight: 1.18 }}
+            >
+              &ldquo;{active.testimonial}&rdquo;
+            </blockquote>
+          </div>
+
+          <footer className="mt-10 border-t border-white/10 pt-5">
+            <p className="font-display font-bold" style={{ fontSize: "var(--text-small)" }}>
+              {active.name}
+            </p>
+            <p className="mt-1 text-fg-muted-dark" style={{ fontSize: "var(--text-small)" }}>
+              {active.program}
+            </p>
+          </footer>
+        </article>
+
+        <div className="flex min-h-[24rem] flex-col gap-3">
+          {previewIndexes.map((index) => (
+            <TestimonialPreview
+              key={index}
+              testimonial={testimonials[index]}
+              index={index}
+              onSelect={() => setActiveIndex(index)}
+            />
+          ))}
+
+          <div className="mt-auto flex items-center justify-between gap-4 pt-2">
+            <span className="font-display text-[length:var(--text-micro)] font-bold uppercase tracking-[var(--tracking-label)] text-fg-3">
+              From the room
+            </span>
+            <div className="flex gap-2">
+              <button
+                type="button"
+                onClick={() => move(-1)}
+                className="flex size-11 items-center justify-center rounded-md border border-border bg-bg text-fg transition-[background-color,color,border-color] duration-150 hover:border-emerald hover:bg-emerald hover:text-fg-on-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald focus-visible:ring-offset-2"
+                aria-label="Previous testimonial"
+              >
+                <ChevronLeft aria-hidden className="size-5" />
+              </button>
+              <button
+                type="button"
+                onClick={() => move(1)}
+                className="flex size-11 items-center justify-center rounded-md border border-border bg-bg text-fg transition-[background-color,color,border-color] duration-150 hover:border-emerald hover:bg-emerald hover:text-fg-on-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald focus-visible:ring-offset-2"
+                aria-label="Next testimonial"
+              >
+                <ChevronRight aria-hidden className="size-5" />
+              </button>
+            </div>
+          </div>
+        </div>
       </div>
-    </div>
+    </section>
   );
 }
