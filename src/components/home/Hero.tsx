@@ -3,6 +3,9 @@ import BookingButton from "@/components/marketing/BookingButton";
 import { BrandButton } from "@/components/ui/brand-button";
 import { CometCard } from "@/components/ui/comet-card";
 
+const DITHER_FRONT = "#00DF82";
+const DITHER_BACK = "#060D09";
+
 export default function Hero() {
   return (
     <section style={{ padding: "clamp(40px, 5vw, 72px) var(--section-px)" }}>
@@ -36,9 +39,9 @@ export default function Hero() {
         <CometCard className="hidden self-stretch md:block">
           <div
             className="overflow-hidden rounded-card"
-            style={{ background: "#F5F8F6", height: "480px" }}
+            style={{ background: DITHER_BACK, height: "480px" }}
           >
-            <MarkDither colorFront="#03624C" colorBack="#F5F8F6" />
+            <MarkDither colorFront={DITHER_FRONT} colorBack={DITHER_BACK} />
           </div>
         </CometCard>
 
@@ -46,9 +49,9 @@ export default function Hero() {
         <CometCard className="md:hidden">
           <div
             className="h-[211px] overflow-hidden rounded-card"
-            style={{ background: "#F5F8F6" }}
+            style={{ background: DITHER_BACK }}
           >
-            <MarkDither colorFront="#03624C" colorBack="#F5F8F6" pixelSize={4} />
+            <MarkDither colorFront={DITHER_FRONT} colorBack={DITHER_BACK} pixelSize={4} />
           </div>
         </CometCard>
       </div>
