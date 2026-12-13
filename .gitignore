@@ -59,3 +59,8 @@ Email List.md
 
 # Supabase CLI scratch
 supabase/.temp/
+
+# tool state and worktrees
+.codex/
+.impeccable/
+.codex-worktrees/
